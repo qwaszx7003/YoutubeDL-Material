@@ -74,12 +74,12 @@ RUN npm config set strict-ssl false && \
 FROM base
 RUN npm install -g pm2 && \
     apt update && \
-    apt install -y --no-install-recommends software-properties-common python3-launchpadlib && \
+    apt install -y --no-install-recommends software-properties-common python3-launchpadlib gpg-agent && \
     add-apt-repository -y ppa:deadsnakes/ppa && \
     apt update && \
     apt install -y --no-install-recommends gosu python3-minimal python-is-python3 python3-pip python3.15 atomicparsley build-essential && \
     pip install pycryptodomex && \
-    apt remove -y --purge build-essential software-properties-common && \
+    apt remove -y --purge build-essential software-properties-common python3-launchpadlib gpg-agent && \
     apt autoremove -y --purge && \
     apt clean && \
     rm -rf /var/lib/apt/lists/*
