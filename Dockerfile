@@ -82,7 +82,10 @@ RUN npm install -g pm2 && \
     apt remove -y --purge build-essential software-properties-common python3-launchpadlib gpg-agent && \
     apt autoremove -y --purge && \
     apt clean && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 1 && \
+    update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.15 2 && \
+    update-alternatives --set python3 /usr/bin/python3.15
 WORKDIR /app
 # User 1000 already exist from base image
 COPY --chown=$UID:$GID --from=utils [ "/usr/local/bin/ffmpeg", "/usr/local/bin/ffmpeg" ]
