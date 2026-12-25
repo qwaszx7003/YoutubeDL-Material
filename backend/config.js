@@ -205,7 +205,7 @@ const DEFAULT_CONFIG = {
         "default_file_output": "",
         "use_youtubedl_archive": false,
         "custom_args": "",
-        "include_thumbnail": true,
+        "include_thumbnail": false,
         "include_metadata": true,
         "max_concurrent_downloads": 5,
         "download_rate_limit": ""
@@ -213,7 +213,7 @@ const DEFAULT_CONFIG = {
       "Extra": {
         "title_top": "YoutubeDL-Material",
         "file_manager_enabled": true,
-        "allow_quality_select": true,
+        "allow_quality_select": false,
         "download_only_mode": false,
         "force_autoplay": false,
         "enable_downloads_manager": true,
@@ -249,7 +249,7 @@ const DEFAULT_CONFIG = {
         "allow_theme_change": true
       },
       "Subscriptions": {
-        "allow_subscriptions": true,
+        "allow_subscriptions": false,
         "subscriptions_base_path": "subscriptions/",
         "subscriptions_check_interval": "86400",
         "redownload_fresh_uploads": false
