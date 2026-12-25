@@ -77,7 +77,8 @@ RUN npm install -g pm2 && \
     apt install -y --no-install-recommends software-properties-common python3-launchpadlib gpg-agent && \
     add-apt-repository -y ppa:deadsnakes/ppa && \
     apt update && \
-    apt install -y --no-install-recommends gosu python3-minimal python-is-python3 python3-pip python3.15 atomicparsley build-essential && \
+    apt install -y --no-install-recommends gosu unzip python3-minimal python-is-python3 python3-pip python3.15 atomicparsley build-essential && \
+    curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh && \
     pip install pycryptodomex && \
     apt remove -y --purge build-essential software-properties-common python3-launchpadlib gpg-agent && \
     apt autoremove -y --purge && \

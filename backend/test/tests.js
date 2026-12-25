@@ -71,6 +71,18 @@ const sample_video_json = {
     registered: 1628469039377
 }
 
+describe('YoutubeDL arguments', function() {
+    it('uses Deno for yt-dlp JavaScript challenges', function() {
+        const args = youtubedl_api.getYoutubeDLArgs(['--dump-json'], 'yt-dlp');
+        assert.deepStrictEqual(args, ['--js-runtimes', 'deno', '--dump-json']);
+    });
+
+    it('does not add a JavaScript runtime to other downloaders', function() {
+        const args = ['--dump-json'];
+        assert.strictEqual(youtubedl_api.getYoutubeDLArgs(args, 'youtube-dl'), args);
+    });
+});
+
 describe('Database', async function() {
     describe.skip('Import', async function() {
         // it('Migrate', async function() {

@@ -35,8 +35,11 @@ Required dependencies:
 
 Optional dependencies:
 
+* [Deno](https://deno.com/) (for yt-dlp JavaScript challenges)
 * AtomicParsley (for embedding thumbnails, package name `atomicparsley`)
 * [Twitch Downloader CLI](https://github.com/lay295/TwitchDownloader) (for downloading Twitch VOD chats)
+
+When using yt-dlp, make sure `deno` is available on `PATH` for the account running YoutubeDL-Material.
 
 <details>
   <summary>Debian/Ubuntu</summary>
@@ -44,6 +47,7 @@ Optional dependencies:
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
 sudo apt-get install nodejs youtube-dl ffmpeg unzip python npm
+curl -fsSL https://deno.land/install.sh | sh
 ```
 
 </details>

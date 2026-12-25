@@ -27,6 +27,8 @@ exports.youtubedl_forks = {
 }
 
 exports.runYoutubeDL = async (url, args, customDownloadHandler = null) => {
+    const youtubedl_fork = config_api.getConfigItem('ytdl_default_downloader');
+    args = getYoutubeDLArgs(args, youtubedl_fork);
     const output_file_path = getYoutubeDLPath();
     if (!fs.existsSync(output_file_path)) await exports.checkForYoutubeDLUpdate();
     let callback = null;
@@ -34,11 +36,17 @@ exports.runYoutubeDL = async (url, args, customDownloadHandler = null) => {
     if (customDownloadHandler) {
         callback = runYoutubeDLCustom(url, args, customDownloadHandler);
     } else {
-        ({callback, child_process} = await runYoutubeDLProcess(url, args));
+        ({callback, child_process} = await runYoutubeDLProcess(url, args, youtubedl_fork));
     }
 
     return {child_process, callback};
 }
+
+function getYoutubeDLArgs(args, youtubedl_fork) {
+    return youtubedl_fork === 'yt-dlp' ? ['--js-runtimes', 'deno', ...args] : args;
+}
+
+exports.getYoutubeDLArgs = getYoutubeDLArgs;
 
 // Run youtube-dl directly (not cancellable)
 const runYoutubeDLCustom = async (url, args, customDownloadHandler) => {
