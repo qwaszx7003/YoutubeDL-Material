@@ -74,7 +74,7 @@ RUN npm config set strict-ssl false && \
 FROM base
 RUN npm install -g pm2 && \
     apt update && \
-    apt install -y --no-install-recommends software-properties-common && \
+    apt install -y --no-install-recommends software-properties-common python3-launchpadlib && \
     add-apt-repository -y ppa:deadsnakes/ppa && \
     apt update && \
     apt install -y --no-install-recommends gosu python3-minimal python-is-python3 python3-pip python3.15 atomicparsley build-essential && \
